@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezione 1 - Algoritmi e Linguaggi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            min-height: 80vh;
+            position: relative;
+        }
+        
+        .slide {
+            display: none;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+        }
+        
+        p, li {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 40px;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .esempio {
+            background: #e7f3ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-size: 1.2em;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .author {
+            text-align: center;
+            font-size: 1.5em;
+            color: #764ba2;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+        
+        .code {
+            background: #282c34;
+            color: #61dafb;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 15px 0;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="slide-counter" id="slideCounter">1/20</div>
+        
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <h1>🎓 LEZIONE 1</h1>
+            <h1 style="font-size: 2.5em; color: #764ba2;">Algoritmi e Linguaggi di Programmazione</h1>
+            <div style="text-align: center; margin-top: 80px;">
+                <p style="font-size: 1.8em; color: #667eea;">Benvenuti nel mondo della programmazione!</p>
+                <p style="font-size: 1.4em; margin-top: 40px; color: #666;">Durata: 2 ore</p>
+            </div>
+            <div class="author">Prof. Angelo Laco</div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <h2>🎯 Obiettivi della Lezione</h2>
+            <div class="box">
+                <h3>Alla fine di questa lezione saprai:</h3>
+                <ul>
+                    <li>Cos'è un algoritmo e perché è importante</li>
+                    <li>Come rappresentare un algoritmo con i diagrammi di flusso</li>
+                    <li>Cosa sono i linguaggi di programmazione</li>
+                    <li>Differenze tra linguaggi interpretati e compilati</li>
+                    <li>Panoramica dei linguaggi più usati al mondo</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h2>🤔 Cos'è un Algoritmo?</h2>
+            <div class="highlight">
+                <p><strong>Algoritmo:</strong> Una sequenza finita di istruzioni precise e non ambigue che, se seguite, permettono di risolvere un problema o completare un compito.</p>
+            </div>
+            <h3>Caratteristiche di un buon algoritmo:</h3>
+            <ul>
+                <li><strong>Finito:</strong> deve terminare dopo un numero finito di passi</li>
+                <li><strong>Definito:</strong> ogni passo deve essere chiaro e preciso</li>
+                <li><strong>Input:</strong> ha zero o più dati in ingresso</li>
+                <li><strong>Output:</strong> produce uno o più risultati</li>
+                <li><strong>Efficace:</strong> ogni operazione deve essere eseguibile</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <h2>☕ Algoritmi nella Vita Quotidiana</h2>
+            <p>Gli algoritmi sono ovunque! Ogni volta che seguiamo una ricetta o delle istruzioni, stiamo eseguendo un algoritmo.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>🍕 Fare una pizza</h3>
+                    <ol>
+                        <li>Prepara l'impasto</li>
+                        <li>Stendi la pasta</li>
+                        <li>Aggiungi la salsa</li>
+                        <li>Aggiungi la mozzarella</li>
+                        <li>Inforna a 250°C per 10 min</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h3>🚗 Andare al lavoro</h3>
+                    <ol>
+                        <li>Esci di casa</li>
+                        <li>Vai alla macchina</li>
+                        <li>Accendi il motore</li>
+                        <li>Segui il percorso</li>
+                        <li>Parcheggia</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <h2>☕ Esempio Dettagliato: Preparare il Caffè</h2>
+            <div class="esempio">
+                <h3>Algoritmo per preparare il caffè con la moka:</h3>
+                <ol>
+                    <li><strong>INIZIO</strong></li>
+                    <li>Svitare la moka in tre parti</li>
+                    <li>Riempire la base con acqua fino alla valvola</li>
+                    <li>Inserire il filtro</li>
+                    <li>Riempire il filtro con caffè macinato</li>
+                    <li>Avvitare la parte superiore</li>
+                    <li>Mettere la moka sul fornello</li>
+                    <li>Accendere il fuoco a fiamma media</li>
+                    <li>Attendere che il caffè salga</li>
+                    <li>Quando senti il gorgoglio, spegnere il fuoco</li>
+                    <li>Versare il caffè nelle tazzine</li>
+                    <li><strong>FINE</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <h2>📊 Diagrammi di Flusso (Flowchart)</h2>
+            <p>I diagrammi di flusso sono rappresentazioni grafiche degli algoritmi. Usano simboli standard per rappresentare le operazioni.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Simboli Principali:</h3>
+                    <p><strong>🔵 Ovale:</strong> Inizio/Fine</p>
+                    <p><strong>▭ Rettangolo:</strong> Processo/Azione</p>
+                    <p><strong>◇ Rombo:</strong> Decisione (Sì/No)</p>
+                    <p><strong>⬭ Parallelogramma:</strong> Input/Output</p>
+                    <p><strong>→ Freccia:</strong> Flusso</p>
+                </div>
+                <div class="card">
+                    <h3>Perché usarli?</h3>
+                    <ul>
+                        <li>Visualizzazione chiara</li>
+                        <li>Comunicazione efficace</li>
+                        <li>Individuare errori logici</li>
+                        <li>Documentazione</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide">
+            <h2>🍽️ Algoritmo: Lavare i Piatti in Lavastoviglie</h2>
+            <div class="esempio">
+                <ol>
+                    <li><strong>INIZIO</strong></li>
+                    <li>Aprire la lavastoviglie</li>
+                    <li>Rimuovere i residui grossi dai piatti</li>
+                    <li>Disporre i piatti nel cestello inferiore</li>
+                    <li>Disporre bicchieri e tazze nel cestello superiore</li>
+                    <li>Disporre le posate nell'apposito contenitore</li>
+                    <li><strong>DECISIONE:</strong> C'è già la pastiglia di detersivo?</li>
+                    <li>Se NO → Inserire la pastiglia di detersivo</li>
+                    <li>Se SÌ → Procedi</li>
+                    <li>Chiudere la lavastoviglie</li>
+                    <li>Selezionare il programma</li>
+                    <li>Avviare il lavaggio</li>
+                    <li><strong>FINE</strong></li>
+                </ol>
+            </div>
+            <p style="color: #764ba2; font-weight: bold; margin-top: 20px; font-size: 1.3em;">👉 Ora lo rappresenteremo con MIRO!</p>
+        </div>
+
+        <!-- SLIDE 8 -->
+        <div class="slide">
+            <h2>💻 Esercizio Pratico con MIRO</h2>
+            <div class="highlight">
+                <h3>Creiamo insieme il diagramma "Lavare i piatti"!</h3>
+                <p>Useremo MIRO per creare il nostro primo diagramma di flusso.</p>
+            </div>
+            <div class="box">
+                <h3>Passi da seguire:</h3>
+                <ol>
+                    <li>Aprire MIRO sul browser</li>
+                    <li>Creare una nuova board</li>
+                    <li>Usare le forme per rappresentare l'algoritmo</li>
+                    <li>Collegare le forme con frecce</li>
+                    <li>Includere la decisione (rombo)</li>
+                </ol>
+            </div>
+            <p style="text-align: center; font-size: 1.5em; color: #667eea; margin-top: 30px;">
+                ⏱️ Tempo: 20 minuti
+            </p>
+        </div>
+
+        <!-- SLIDE 9 -->
+        <div class="slide">
+            <h2>✏️ Esercizi da Svolgere</h2>
+            <p>Crea il diagramma di flusso per i seguenti algoritmi:</p>
+            <div class="card" style="margin: 20px 0;">
+                <h3>1. 🚦 Attraversare la strada</h3>
+                <p>Descrivi l'algoritmo per attraversare la strada in sicurezza (includi il semaforo!)</p>
+            </div>
+            <div class="card" style="margin: 20px 0;">
+                <h3>2. 🏧 Prelevare soldi al bancomat</h3>
+                <p>Descrivi tutti i passi necessari, incluso il controllo del PIN</p>
+            </div>
+            <div class="card" style="margin: 20px 0;">
+                <h3>3. 📱 Fare una telefonata</h3>
+                <p>Dall'accensione del telefono alla fine della chiamata</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide">
+            <h2>🎯 Esercizi con Decisioni Multiple</h2>
+            <div class="card" style="margin: 20px 0;">
+                <h3>4. 🌤️ Decidere cosa indossare</h3>
+                <p>Algoritmo che considera: temperatura, pioggia, occasione (lavoro/tempo libero)</p>
+            </div>
+            <div class="card" style="margin: 20px 0;">
+                <h3>5. 🛒 Fare la spesa</h3>
+                <p>Include: lista della spesa, controllo disponibilità prodotto, controllo budget</p>
+            </div>
+            <div class="card" style="margin: 20px 0;">
+                <h3>6. 🎮 Giocare a "Indovina il numero"</h3>
+                <p>Computer pensa a un numero, tu provi a indovinarlo (troppo alto/troppo basso)</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 11 -->
+        <div class="slide">
+            <div style="text-align: center; padding: 100px 0;">
+                <h1>☕ Pausa</h1>
+                <p style="font-size: 2em; margin-top: 50px; color: #667eea;">5 minuti</p>
+                <p style="font-size: 1.5em; margin-top: 80px; color: #666;">Poi parleremo di Linguaggi di Programmazione!</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 12 -->
+        <div class="slide">
+            <h2>💻 Linguaggi di Programmazione</h2>
+            <div class="highlight">
+                <p><strong>Linguaggio di Programmazione:</strong> Un linguaggio formale che specifica un insieme di istruzioni che possono essere usate per produrre vari tipi di output.</p>
+            </div>
+            <h3>Perché esistono tanti linguaggi?</h3>
+            <ul>
+                <li>Diversi problemi richiedono soluzioni diverse</li>
+                <li>Alcuni sono più adatti per il web, altri per app, altri per AI</li>
+                <li>Evoluzione tecnologica continua</li>
+                <li>Preferenze e filosofie diverse degli sviluppatori</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 13 -->
+        <div class="slide">
+            <h2>🔤 Linguaggi di Programmazione vs Linguaggi di Markup</h2>
+            <div class="grid">
+                <div class="card" style="background: #e7f3ff;">
+                    <h3>💻 Linguaggi di Programmazione</h3>
+                    <p><strong>Eseguono logica e calcoli</strong></p>
+                    <ul>
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>JavaScript</li>
+                        <li>C++</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><em>Possono prendere decisioni, fare cicli, calcolare</em></p>
+                </div>
+                <div class="card" style="background: #fff3cd;">
+                    <h3>📝 Linguaggi di Markup (Tag)</h3>
+                    <p><strong>Strutturano e presentano contenuti</strong></p>
+                    <ul>
+                        <li>HTML (pagine web)</li>
+                        <li>XML (dati strutturati)</li>
+                        <li>Markdown (testo formattato)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><em>Non eseguono logica, solo "etichettano" contenuti</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14 -->
+        <div class="slide">
+            <h2>⚙️ Linguaggi Compilati vs Interpretati</h2>
+            <div class="box" style="background: #e8f5e9;">
+                <h3>🔨 Linguaggi COMPILATI</h3>
+                <p>Il codice viene tradotto tutto in una volta in linguaggio macchina prima dell'esecuzione</p>
+                <p><strong>Pro:</strong> Più veloci ⚡</p>
+                <p><strong>Contro:</strong> Devono essere ricompilati ad ogni modifica</p>
+                <p><strong>Esempi:</strong> C, C++, Go, Rust</p>
+            </div>
+            <div class="box" style="background: #fff3e0; margin-top: 20px;">
+                <h3>🎯 Linguaggi INTERPRETATI</h3>
+                <p>Il codice viene tradotto ed eseguito riga per riga durante l'esecuzione</p>
+                <p><strong>Pro:</strong> Più flessibili, facili da testare 🧪</p>
+                <p><strong>Contro:</strong> Generalmente più lenti</p>
+                <p><strong>Esempi:</strong> Python, JavaScript, Ruby, PHP</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 15 -->
+        <div class="slide">
+            <h2>📖 Metafora: Tradurre un Libro</h2>
+            <div class="grid">
+                <div class="esempio">
+                    <h3>🔨 COMPILATO</h3>
+                    <p><strong>Come tradurre un intero libro prima di leggerlo</strong></p>
+                    <ul>
+                        <li>Traduci tutto il libro dall'italiano all'inglese</li>
+                        <li>Poi lo leggi in inglese tutto d'un fiato (veloce!)</li>
+                        <li>Se vuoi cambiare una parola, devi ritradurre tutto</li>
+                    </ul>
+                </div>
+                <div class="esempio">
+                    <h3>🎯 INTERPRETATO</h3>
+                    <p><strong>Come avere un interprete che traduce mentre leggi</strong></p>
+                    <ul>
+                        <li>Leggi una frase in italiano</li>
+                        <li>L'interprete la traduce subito in inglese</li>
+                        <li>Più lento, ma puoi modificare al volo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16 -->
+        <div class="slide">
+            <h2>🌍 I Linguaggi Più Popolari al Mondo</h2>
+            <table>
+                <tr>
+                    <th>Linguaggio</th>
+                    <th>Uso Principale</th>
+                    <th>Caratteristica</th>
+                </tr>
+                <tr>
+                    <td><strong>Python 🐍</strong></td>
+                    <td>AI, Data Science, Web</td>
+                    <td>Facile da imparare</td>
+                </tr>
+                <tr>
+                    <td><strong>JavaScript</strong></td>
+                    <td>Web (frontend + backend)</td>
+                    <td>Linguaggio del browser</td>
+                </tr>
+                <tr>
+                    <td><strong>Java ☕</strong></td>
+                    <td>App Android, Enterprise</td>
+                    <td>Multipiattaforma</td>
+                </tr>
+                <tr>
+                    <td><strong>C/C++</strong></td>
+                    <td>Sistemi, Games, Performance</td>
+                    <td>Molto veloce</td>
+                </tr>
+                <tr>
+                    <td><strong>C#</strong></td>
+                    <td>Windows, Games (Unity)</td>
+                    <td>Simile a Java</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SLIDE 17 -->
+        <div class="slide">
+            <h2>🔧 Altri Linguaggi Importanti</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Go</h3>
+                    <p>Creato da Google per sistemi ad alte prestazioni</p>
+                </div>
+                <div class="card">
+                    <h3>Rust</h3>
+                    <p>Sicurezza e performance, alternativa a C++</p>
+                </div>
+                <div class="card">
+                    <h3>Swift</h3>
+                    <p>App iOS e macOS (iPhone, iPad)</p>
+                </div>
+                <div class="card">
+                    <h3>Kotlin</h3>
+                    <p>Moderno linguaggio per Android</p>
+                </div>
+                <div class="card">
+                    <h3>R</h3>
+                    <p>Statistiche e analisi dati</p>
+                </div>
+                <div class="card">
+                    <h3>PHP</h3>
+                    <p>Sviluppo web lato server</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 18 -->
+        <div class="slide">
+            <h2>🐍 Perché Abbiamo Scelto Python?</h2>
+            <div class="highlight">
+                <h3>Python è perfetto per iniziare perché:</h3>
+                <ul>
+                    <li><strong>Sintassi semplice e leggibile</strong> - simile all'inglese!</li>
+                    <li><strong>Molto richiesto</strong> - tra i linguaggi più usati al mondo</li>
+                    <li><strong>Versatile</strong> - web, AI, data science, automazione</li>
+                    <li><strong>Enorme comunità</strong> - facile trovare aiuto</li>
+                    <li><strong>Librerie potenti</strong> - per fare quasi tutto</li>
+                    <li><strong>Ottimo per l'AI e Machine Learning</strong> - il futuro! 🚀</li>
+                </ul>
+            </div>
+            <p style="text-align: center; font-size: 1.4em; color: #764ba2; margin-top: 30px;">
+                Dalla prossima lezione inizieremo a scrivere codice Python!
+            </p>
+        </div>
+
+        <!-- SLIDE 19 -->
+        <div class="slide">
+            <h2>📚 Riepilogo Lezione 1</h2>
+            <div class="box">
+                <h3>Cosa abbiamo imparato oggi:</h3>
+                <ul>
+                    <li>✅ Gli <strong>algoritmi</strong> sono sequenze di istruzioni per risolvere problemi</li>
+                    <li>✅ I <strong>diagrammi di flusso</strong> rappresentano visivamente gli algoritmi</li>
+                    <li>✅ I <strong>linguaggi di programmazione</strong> permettono di dare istruzioni al computer</li>
+                    <li>✅ Differenza tra linguaggi <strong>compilati</strong> e <strong>interpretati</strong></li>
+                    <li>✅ Linguaggi di programmazione vs linguaggi di <strong>markup</strong></li>
+                    <li>✅ <strong>Python</strong> è perfetto per iniziare e per l'AI!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 20 -->
+        <div class="slide">
+            <h2>🏠 Compiti per la Prossima Lezione</h2>
+            <div class="card" style="background: #fff3cd; padding: 30px;">
+                <h3>📝 Da fare a casa:</h3>
+                <ol>
+                    <li>Completa i 6 diagrammi di flusso su MIRO</li>
+                    <li>Pensa a 2 algoritmi della tua vita quotidiana e descrivili in forma scritta</li>
+                    <li><strong>IMPORTANTE:</strong> Installa Python sul tuo computer
+                        <ul style="margin-top: 10px;">
+                            <li>Vai su python.org</li>
+                            <li>Scarica Python 3.12</li>
+                            <li>Installa Jupyter Lab: <span class="code">pip install jupyterlab</span></li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            <div class="author" style="margin-top: 40px;">Prof. Angelo Laco</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn">← Precedente</button>
+        <button class="nav-btn" id="nextBtn">Successiva →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        
+        function updateSlide() {
+            // Rimuovi classe active da tutte
+            slides.forEach(s => s.classList.remove('active'));
+            
+            // Aggiungi a quella corrente
+            slides[currentSlide].classList.add('active');
+            
+            // Aggiorna contatore
+            slideCounter.textContent = (currentSlide + 1) + '/' + totalSlides;
+            
+            // Abilita/disabilita pulsanti
+            prevBtn.disabled = (currentSlide === 0);
+            nextBtn.disabled = (currentSlide === totalSlides - 1);
+            
+            // Scroll in alto
+            window.scrollTo(0, 0);
+        }
+        
+        // Event listeners per i pulsanti
+        prevBtn.addEventListener('click', function() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+        
+        // Supporto tastiera
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+        
+        // Inizializza
+        updateSlide();
+    </script>
+</body>
+</html>
